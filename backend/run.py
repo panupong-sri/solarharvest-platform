@@ -3,7 +3,9 @@ from dotenv import load_dotenv
 load_dotenv()
 from app import create_app
 
-app = create_app(os.environ.get('FLASK_ENV', 'development'))
+# Vercel sets VERCEL=1, so the hosted API never runs in debug mode.
+DEFAULT_ENV = 'production' if os.environ.get('VERCEL') else 'development'
+app = create_app(os.environ.get('FLASK_ENV', DEFAULT_ENV))
 
 
 def main():

@@ -1,0 +1,17 @@
+# Render Blueprint: deploys the Flask API on the free plan.
+services:
+  - type: web
+    name: solarharvest-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: CORS_ORIGINS
+        sync: false # your Vercel URL, e.g. https://your-app.vercel.app

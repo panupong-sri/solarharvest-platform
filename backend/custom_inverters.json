@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "note": "Approximate specs from public manufacturer datasheets. Idcmax_A is the TOTAL inverter DC input current (sum across all MPPT channels). Verify all values against current datasheets before use in detailed engineering.",
+  "presets": [
+    {
+      "id": "sungrow-sg250hx",
+      "name": "Sungrow SG250HX",
+      "Paco_W": 250000,
+      "eta_pct": 99.0,
+      "Vdcmax_V": 1500,
+      "Idcmax_A": 264,
+      "notes": "1500 V utility string inverter, 12 MPPT × ~22 A. Datasheet approx. 2023."
+    },
+    {
+      "id": "sungrow-sg350hx",
+      "name": "Sungrow SG350HX",
+      "Paco_W": 350000,
+      "eta_pct": 99.0,
+      "Vdcmax_V": 1500,
+      "Idcmax_A": 374,
+      "notes": "1500 V utility string inverter. Datasheet approx. 2023."
+    },
+    {
+      "id": "sungrow-sg500hx",
+      "name": "Sungrow SG500HX",
+      "Paco_W": 500000,
+      "eta_pct": 99.0,
+      "Vdcmax_V": 1500,
+      "Idcmax_A": 528,
+      "notes": "1500 V utility string inverter. Datasheet approx. 2023."
+    },
+    {
+      "id": "huawei-sun2000-185ktl",
+      "name": "Huawei SUN2000-185KTL-H1",
+      "Paco_W": 185000,
+      "eta_pct": 98.8,
+      "Vdcmax_V": 1500,
+      "Idcmax_A": 160,
+      "notes": "1500 V utility string inverter. Verify Idcmax with Huawei current datasheet."
+    },
+    {
+      "id": "huawei-sun2000-215ktl",
+      "name": "Huawei SUN2000-215KTL-H0",
+      "Paco_W": 215000,
+      "eta_pct": 98.8,
+      "Vdcmax_V": 1500,
+      "Idcmax_A": 185,
+      "notes": "1500 V utility string inverter. Verify Idcmax with Huawei current datasheet."
+    },
+    {
+      "id": "sma-stpc2-110",
+      "name": "SMA Sunny Tripower CORE2 110",
+      "Paco_W": 110000,
+      "eta_pct": 98.7,
+      "Vdcmax_V": 1000,
+      "Idcmax_A": 202,
+      "notes": "1000 V commercial/utility string inverter. 6 MPPT × ~33.7 A."
+    },
+    {
+      "id": "sma-stpc2-150",
+      "name": "SMA Sunny Tripower CORE2 150",
+      "Paco_W": 150000,
+      "eta_pct": 98.6,
+      "Vdcmax_V": 1000,
+      "Idcmax_A": 270,
+      "notes": "1000 V commercial/utility string inverter."
+    },
+    {
+      "id": "fronius-tauro-100",
+      "name": "Fronius Tauro Eco 100.0-3",
+      "Paco_W": 100000,
+      "eta_pct": 98.5,
+      "Vdcmax_V": 1500,
+      "Idcmax_A": 180,
+      "notes": "1500 V commercial string inverter. Fronius Tauro Eco series."
+    },
+    {
+      "id": "fimer-pvs-120",
+      "name": "Fimer PVS-120-TL",
+      "Paco_W": 120000,
+      "eta_pct": 98.8,
+      "Vdcmax_V": 1000,
+      "Idcmax_A": 166,
+      "notes": "1000 V commercial string inverter."
+    }
+  ]
+}

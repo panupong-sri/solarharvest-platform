@@ -57,7 +57,10 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
             <a href="https://github.com/panupong-sri" {...out}>
               panupong-sri
             </a>
-            {" — Open-source solar design tools"}
+            {" — Open-source solar design tools · "}
+            <a href="https://github.com/panupong-sri/solarharvest-platform" {...out}>
+              View on GitHub
+            </a>
           </>,
           <Link href="/#sources" className={link}>
             All sources and assumptions

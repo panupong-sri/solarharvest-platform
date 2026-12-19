@@ -13,7 +13,7 @@ export function SlowNotice({ afterMs = 6000 }: { afterMs?: number }) {
   if (!show) return null;
   return (
     <p role="status" className="border border-dashed border-paper-200 bg-paper-50 p-3 text-xs text-ink-600">
-      Still working. Fetching satellite weather data can take up to a minute, and longer if the server was asleep.
+      Still working. Fetching satellite weather data can take up to a minute.
     </p>
   );
 }

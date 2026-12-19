@@ -82,26 +82,21 @@ every place for the last two chapters and needs Node. Everything is written to `
 
 ## Deploy for free
 
-The API goes on Render and the web app on Vercel. Publish this folder as its own repository first:
+Everything runs in one Vercel project. `vercel.json` defines two services: the Next.js site, and the Flask API under
+`/api`. Vercel Services is in beta.
 
-```bash
-# Create an empty repository on GitHub, for example solarharvest-platform, then:
-git remote add origin https://github.com/<your-name>/solarharvest-platform.git
-git push -u origin main
-```
+1. Push this folder to its own GitHub repository.
+2. In Vercel, choose Add New → Project and select the repository. Keep the project root and the detected settings.
+3. Add the environment variable `NEXT_PUBLIC_MAPTILER_KEY` with your MapTiler key, then deploy. Don't set
+   `NEXT_PUBLIC_API_BASE_URL`: the site uses `/api` by itself.
+4. In Settings → Functions, choose a European region such as Frankfurt, close to the PVGIS servers.
+5. In MapTiler, limit the key to your Vercel address and `localhost`. The key is visible in the browser.
 
-1. **Render:** New → Blueprint → select the repository. It reads `render.yaml`.
-   For `CORS_ORIGINS`, enter a placeholder such as `https://example.com`.
-   Note the API address.
-2. **Vercel:** Add New → Project → select the repository. Set the environment variable
-   `NEXT_PUBLIC_API_BASE_URL` to the API address, without a trailing slash, and `NEXT_PUBLIC_MAPTILER_KEY` to your
-   MapTiler key, then deploy.
-3. **Render:** change `CORS_ORIGINS` to your Vercel address, for example
-   `https://your-app.vercel.app`. Separate several addresses with commas.
-4. **MapTiler:** in the key's settings, allow only your Vercel address and `localhost`. The key is visible in the browser.
+Every push to `main` updates the live site. Other branches get their own test address.
 
-Render's free plan puts the API to sleep when idle. The app wakes it when the page
-opens and shows a notice if a calculation is slow.
+The Python packages take more than 500 MB, so the API relies on Vercel's large functions beta, which is on by default
+for new projects. The free plan is for non-commercial use. The first calculation after a quiet spell takes a few
+seconds longer.
 
 ## Accuracy
 

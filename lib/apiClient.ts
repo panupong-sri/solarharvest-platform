@@ -17,7 +17,9 @@ import type {
   RecommendResponse,
 } from "./types";
 
-export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8081").replace(/\/$/, "");
+/** On Vercel the API shares the site's address, under /api (see vercel.json). */
+const DEFAULT_API = process.env.NODE_ENV === "production" ? "/api" : "http://localhost:8081";
+export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || DEFAULT_API).replace(/\/$/, "");
 
 class ApiClientError extends Error {
   constructor(message: string) {
@@ -27,7 +29,7 @@ class ApiClientError extends Error {
 }
 
 export const API_UNREACHABLE =
-  "Can't reach the calculation server. It may still be starting up — wait a moment and try again.";
+  "Can't reach the calculation server. Check your connection, wait a moment and try again.";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
@@ -36,7 +38,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new ApiClientError(API_UNREACHABLE);
   }
-  // A proxy error page (e.g. while the host wakes up) is HTML, not JSON.
+  // A proxy error page (e.g. after a timeout) is HTML, not JSON.
   const body = (await res.json().catch(() => null)) as T | ApiError | null;
   if (body === null) throw new ApiClientError(API_UNREACHABLE);
   if (!res.ok || (body as ApiError).error) {
@@ -59,7 +61,7 @@ function post<T>(path: string, payload: unknown): Promise<T> {
   });
 }
 
-/** Wakes a sleeping free-tier API while the visitor is still choosing inputs. */
+/** Loads the API, which takes a few seconds after a quiet spell, while the visitor is still choosing inputs. */
 export function warmUpApi() {
   fetch(`${API_BASE_URL}/`).catch(() => undefined);
 }

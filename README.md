@@ -17,7 +17,7 @@ The results are planning estimates: see [Accuracy](#accuracy).
 
 The home page tells the story of solar power in five interactive chapters, from the world map down to one panel.
 
-[![World map of solar capacity factor, with the average at each latitude](docs/atlas-world.png)](https://solarharvest-platform.vercel.app/#world)
+[![World map of solar capacity factor, with the average at each latitude](docs/atlas-world.jpg)](https://solarharvest-platform.vercel.app/#world)
 
 | Chapter | The question it answers |
 |---|---|
@@ -27,7 +27,7 @@ The home page tells the story of solar power in five interactive chapters, from 
 | **Arrangements** | Fixed, East-West or tracking: which is best per panel, and which per hectare? |
 | **Types** | Solar farm, floating or rooftop: what does each one gain and cost? |
 
-[![Sun lab: the sun's path over Bangkok and the best angle finder](docs/sun-lab.png)](https://solarharvest-platform.vercel.app/#sun-lab)
+[![Sun lab: the sun's path over Bangkok and the best angle finder](docs/sun-lab.jpg)](https://solarharvest-platform.vercel.app/#sun-lab)
 
 Every data source and assumption is listed at the end of the page.
 

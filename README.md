@@ -45,7 +45,7 @@ Every data source and assumption is listed at the end of the page.
 
 ### Advanced Cal: design with real equipment
 
-![Advanced Cal: 3D view of the panels and wiring, with the live I-V curve](docs/advanced-3d.png)
+![Advanced Cal: 3D view of the panels and wiring, with the live I-V curve](docs/advanced-3d.jpg)
 
 - **Equipment database:** more than 21,000 modules and 3,000 inverters from the CEC lists, or your own datasheet
 - **Recommendations:** pick a module and see inverters that fit, or the other way round
